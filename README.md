@@ -50,6 +50,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 | 378 | [Kth Smallest Element in a Sorted Matrix](Problems/LeetCode/0378-kth-smallest-element-in-a-sorted-matrix/description.md) | Medium |
 | 408 | [Valid Word Abbreviation](Problems/LeetCode/0408-valid-word-abbreviation/description.md) | Easy |
 | 703 | [Kth Largest Element in a Stream](Problems/LeetCode/0703-kth-largest-element-in-a-stream/description.md) | Easy |
+| 723 | [Candy Crush](Problems/LeetCode/0723-candy-crush/description.md) | Medium |
 | 772 | [Basic Calculator III](Problems/LeetCode/0772-basic-calculator-iii/description.md) | Hard |
 | 830 | [Positions of Large Groups](Problems/LeetCode/0830-positions-of-large-groups/description.md) | Easy |
 | 1152 | [Analyze User Website Visit Pattern](Problems/LeetCode/1152-analyze-user-website-visit-pattern/description.md) | Medium |
