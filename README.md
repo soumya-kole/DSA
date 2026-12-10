@@ -55,6 +55,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 | 772 | [Basic Calculator III](Problems/LeetCode/0772-basic-calculator-iii/description.md) | Hard |
 | 830 | [Positions of Large Groups](Problems/LeetCode/0830-positions-of-large-groups/description.md) | Easy |
 | 1152 | [Analyze User Website Visit Pattern](Problems/LeetCode/1152-analyze-user-website-visit-pattern/description.md) | Medium |
+| 1842 | [Next Palindrome Using Same Digits](Problems/LeetCode/1842-next-palindrome-using-same-digits/description.md) | Hard |
 | 2336 | [Smallest Number in Infinite Set](Problems/LeetCode/2336-smallest-number-in-infinite-set/description.md) | Medium |
 | 2645 | [Minimum Additions to Make Valid String](Problems/LeetCode/2645-minimum-additions-to-make-valid-string/description.md) | Medium |
 | 3737 | [Count Subarrays With Majority Element I](Problems/LeetCode/3737-count-subarrays-with-majority-element-i/description.md) | Medium |
