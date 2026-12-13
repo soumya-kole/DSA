@@ -49,6 +49,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 | 339 | [Nested List Weight Sum](Problems/LeetCode/0339-nested-list-weight-sum/description.md) | Medium |
 | 348 | [Design Tic-Tac-Toe](Problems/LeetCode/0348-design-tic-tac-toe/description.md) | Medium |
 | 378 | [Kth Smallest Element in a Sorted Matrix](Problems/LeetCode/0378-kth-smallest-element-in-a-sorted-matrix/description.md) | Medium |
+| 399 | [Evaluate Division](Problems/LeetCode/0399-evaluate-division/description.md) | Medium |
 | 408 | [Valid Word Abbreviation](Problems/LeetCode/0408-valid-word-abbreviation/description.md) | Easy |
 | 703 | [Kth Largest Element in a Stream](Problems/LeetCode/0703-kth-largest-element-in-a-stream/description.md) | Easy |
 | 723 | [Candy Crush](Problems/LeetCode/0723-candy-crush/description.md) | Medium |
