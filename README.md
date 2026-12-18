@@ -58,6 +58,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 | 830 | [Positions of Large Groups](Problems/LeetCode/0830-positions-of-large-groups/description.md) | Easy |
 | 1060 | [Missing Element in Sorted Array](Problems/LeetCode/1060-missing-element-in-sorted-array/description.md) | Medium |
 | 1152 | [Analyze User Website Visit Pattern](Problems/LeetCode/1152-analyze-user-website-visit-pattern/description.md) | Medium |
+| 1190 | [Reverse Substrings Between Each Pair of Parentheses](Problems/LeetCode/1190-reverse-substrings-between-each-pair-of-parentheses/description.md) | Medium |
 | 1842 | [Next Palindrome Using Same Digits](Problems/LeetCode/1842-next-palindrome-using-same-digits/description.md) | Hard |
 | 2336 | [Smallest Number in Infinite Set](Problems/LeetCode/2336-smallest-number-in-infinite-set/description.md) | Medium |
 | 2645 | [Minimum Additions to Make Valid String](Problems/LeetCode/2645-minimum-additions-to-make-valid-string/description.md) | Medium |
