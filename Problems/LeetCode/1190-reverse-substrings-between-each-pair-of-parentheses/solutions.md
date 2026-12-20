@@ -2,36 +2,55 @@
 
 Let `n` be the length of `s`.
 
-## Solution 1: Stack, reversing as each pair closes
+## Solution 1: Stack of strings, reversing as each pair closes
 
-Build the answer in a list `res`, copying letters as we go. Keep a stack of the positions in `res` where each currently open `(` started.
+Keep `cur`, the text of the group we are currently inside, and a stack `stk` of the text each enclosing group had built up before the current group opened.
 
-- On `(`: push `len(res)`, the position where this group's letters will begin.
-- On `)`: pop the start position `i` and reverse `res[i:]` in place. Everything after `i` belongs to the group that just closed, and any inner groups were already reversed when they closed.
-- On a letter: append it to `res`.
+- On `(`: a new group starts. Push `cur` onto `stk` to save it, and start the new group with `cur = ""`.
+- On `)`: the current group is finished. Reverse it and glue it onto the end of the saved text of the enclosing group: `cur = stk.pop() + cur[::-1]`. Any inner groups were already reversed when they closed, so they are now part of `cur`.
+- On a letter: `cur += c`.
 
-Since a pair is reversed as soon as it closes, inner pairs are always handled before outer ones, which is the required order.
+Since a group is reversed as soon as it closes, inner groups are always handled before outer ones, which is the required order. At the end the stack is empty and `cur` is the answer.
 
-For example, `"(u(love)i)"`: after `love)` the list is `u` + `evol`; after `i)` the whole list `uevoli` is reversed to `iloveu`.
+Trace for `s = "(ed(et(oc))el)"`:
 
-**Time complexity:** $O(n^2)$ - each `)` may reverse up to $O(n)$ characters, and nesting can be up to $n / 2$ levels deep (e.g. `"((((abc))))"`).
+| # | char | action | `stk` after | `cur` after |
+|---|------|--------|-------------|-------------|
+| 1 | `(` | push `""` | `[""]` | `""` |
+| 2 | `e` | add | `[""]` | `"e"` |
+| 3 | `d` | add | `[""]` | `"ed"` |
+| 4 | `(` | push `"ed"` | `["", "ed"]` | `""` |
+| 5 | `e` | add | `["", "ed"]` | `"e"` |
+| 6 | `t` | add | `["", "ed"]` | `"et"` |
+| 7 | `(` | push `"et"` | `["", "ed", "et"]` | `""` |
+| 8 | `o` | add | `["", "ed", "et"]` | `"o"` |
+| 9 | `c` | add | `["", "ed", "et"]` | `"oc"` |
+| 10 | `)` | `"et"` + reverse(`"oc"`) = `"et"` + `"co"` | `["", "ed"]` | `"etco"` |
+| 11 | `)` | `"ed"` + reverse(`"etco"`) = `"ed"` + `"octe"` | `[""]` | `"edocte"` |
+| 12 | `e` | add | `[""]` | `"edoctee"` |
+| 13 | `l` | add | `[""]` | `"edocteel"` |
+| 14 | `)` | `""` + reverse(`"edocteel"`) = `"leetcode"` | `[]` | `"leetcode"` |
 
-**Space complexity:** $O(n)$ - for `res` and the stack.
+Output: `"leetcode"`
+
+**Time complexity:** $O(n^2)$ - each `)` reverses and copies up to $O(n)$ characters, and nesting can be up to $n / 2$ levels deep (e.g. `"((((abc))))"`).
+
+**Space complexity:** $O(n)$ - the saved strings on the stack plus `cur` hold at most $n$ characters in total.
 
 ```python
 class Solution:
     def reverseParentheses(self, s: str) -> str:
-        res = []
-        stack = []
+        stk = []
+        cur = ""
         for c in s:
             if c == "(":
-                stack.append(len(res))
+                stk.append(cur)
+                cur = ""
             elif c == ")":
-                i = stack.pop()
-                res[i:] = res[i:][::-1]
+                cur = stk.pop() + cur[::-1]
             else:
-                res.append(c)
-        return "".join(res)
+                cur += c
+        return cur
 ```
 
 ## Solution 2: Wormhole (paired-index teleport)
