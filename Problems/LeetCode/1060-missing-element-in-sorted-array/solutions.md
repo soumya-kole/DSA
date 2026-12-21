@@ -37,9 +37,29 @@ class Solution:
 
 ## Solution 2: Binary search
 
-Since `missing(i)` is non-decreasing, binary search for the last index `i` with `missing(i) < k`. Index `0` always qualifies (`missing(0) = 0 < k`), so the search space is `[0, n - 1]` and the answer always exists. Then return `nums[0] + i + k`.
+Since `missing(i)` is non-decreasing, binary search for the last index `i` with `missing(i) < k`. Index `0` always qualifies (`missing(0) = 0 < k`), so the search space is `[0, n - 1]` and the answer always exists.
 
-The search below keeps the invariant `missing(lo) < k`, and uses `mid = (lo + hi + 1) // 2` (rounding up) so that `lo = mid` always makes progress.
+This uses the standard `lo <= hi` template with `mid = (lo + hi) // 2`:
+
+- If `missing(mid) < k`, there are not enough missing numbers up to `nums[mid]` yet, so the answer is to the right of `nums[mid]`: `lo = mid + 1`.
+- Otherwise, there are already at least `k` missing numbers before `nums[mid]`, so the answer is to its left: `hi = mid - 1`.
+
+When the loop ends, `lo = hi + 1`. Every index `<= hi` has `missing < k`, and every index `>= lo` has `missing >= k`. So `hi` is exactly the last index with `missing(hi) < k`. `hi` never drops below `0`, because index `0` always moves `lo` right, never `hi` left.
+
+Up to `nums[hi]`, we have already passed `missing(hi)` missing numbers, which is fewer than `k`. So we still need `k - missing(hi)` more, and none of them is blocked by an array element (the next element, if any, has `missing >= k`). So the answer is:
+
+```
+nums[hi] + (k - missing(hi))
+```
+
+Trace for `nums = [4, 7, 9, 10]`, `k = 3` (`missing` = `[0, 2, 3, 3]`):
+
+| `lo` | `hi` | `mid` | `missing(mid)` | move |
+|------|------|-------|----------------|------|
+| 0 | 3 | 1 | 2 < 3 | `lo = 2` |
+| 2 | 3 | 2 | 3 >= 3 | `hi = 1` |
+
+The loop ends with `hi = 1`. Up to `nums[1] = 7` we have passed `missing(1) = 2` missing numbers (5 and 6), so we still need `3 - 2 = 1` more: the answer is `7 + 1 = 8`.
 
 **Time complexity:** $O(\log n)$ - a single binary search.
 
@@ -52,11 +72,11 @@ class Solution:
             return nums[i] - nums[0] - i
 
         lo, hi = 0, len(nums) - 1
-        while lo < hi:
-            mid = (lo + hi + 1) // 2
-            if missing(mid) < k:
-                lo = mid
-            else:
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            if missing(mid) < k:  # not enough missing up to mid, go right
+                lo = mid + 1
+            else:  # at least k missing before nums[mid], go left
                 hi = mid - 1
-        return nums[0] + lo + k
+        return nums[hi] + (k - missing(hi))
 ```
