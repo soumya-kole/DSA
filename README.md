@@ -67,7 +67,9 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 
 ### Other
 
-_None yet._
+| # | Title | Difficulty |
+|---|-------|------------|
+| 1 | [Word Index](Problems/Other/0001-word-index/description.md) | Easy |
 
 ## Math
 
