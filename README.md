@@ -39,6 +39,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 | 11 | [Container With Most Water](Problems/LeetCode/0011-container-with-most-water/description.md) | Medium |
 | 39 | [Combination Sum](Problems/LeetCode/0039-combination-sum/description.md) | Medium |
 | 40 | [Combination Sum II](Problems/LeetCode/0040-combination-sum-ii/description.md) | Medium |
+| 47 | [Permutations II](Problems/LeetCode/0047-permutations-ii/description.md) | Medium |
 | 84 | [Largest Rectangle in Histogram](Problems/LeetCode/0084-largest-rectangle-in-histogram/description.md) | Hard |
 | 162 | [Find Peak Element](Problems/LeetCode/0162-find-peak-element/description.md) | Medium |
 | 163 | [Missing Ranges](Problems/LeetCode/0163-missing-ranges/description.md) | Easy |
