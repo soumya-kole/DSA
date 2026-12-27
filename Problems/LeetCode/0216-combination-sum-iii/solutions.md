@@ -9,7 +9,7 @@ Backtrack with a `start` digit and the remaining sum `rem`, same as before: recu
 - **Base case:** `len(path) == k and rem == 0`. A combination is only valid when it has *exactly* `k` digits *and* hits the target. Reaching `rem == 0` with too few digits is not an answer, and the loop simply finds nothing more to add, since every next digit `x > 0 = rem`.
 - **Pruning:** the loop breaks if `x > rem` (this digit and every later one overshoot the sum) or if `len(path) >= k` (the path is already full, so adding another digit can only make it too long). Use `>=`, not `>`: with `>`, a full path that misses the target would still add a `(k+1)`-th digit and make one useless call before stopping.
 
-**Time complexity:** $O\!\left(\binom{9}{k} \cdot k\right)$ — the search space is bounded by choosing `k` digits out of a fixed set of 9, independent of `n`, and each successful leaf costs $O(k)$ to copy `path`. In absolute terms this is $O(1)$, since both factors are capped by the fixed digit range `1..9`.
+**Time complexity:** $O(1)$ - the choices are just the digits `1` to `9`, and each one is either in the combination or not. So there are at most $2^9 = 512$ paths to explore, no matter how large `n` is, and copying a valid answer takes at most 9 steps. In general, if the digits were `1` to `m`, the worst case would be $O(k \cdot 2^m)$.
 
 **Space complexity:** $O(k)$ for the recursion depth and `path`, excluding the output itself.
 
