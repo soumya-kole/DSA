@@ -2,6 +2,12 @@
 
 ## Solution 1: Backtracking with Reusable Candidates
 
+**Intuition:** think of this as a decision tree. At each level, choose a candidate to add, either the same one as last time or a later one, but never an earlier one. A path that brings the remaining sum `rem` to exactly `0` is one combination. Prune a branch as soon as the next candidate is bigger than `rem`, and undo the choice when backtracking.
+
+![Decision tree for candidates = [2,3,6,7], target = 7](decision-tree.png)
+
+Each node shows the combination built so far and the remaining sum `rem`; each edge is the candidate added. Green leaves reached `rem 0` and are the answers: `[2,2,3]` and `[7]`. Red leaves are dead ends: the smallest candidate they may still use is already bigger than `rem`, so the loop breaks right away. The tree also never goes back to an earlier candidate: below `[3]` there is no `+2` edge, which is why `[3,2,2]` is never built as a duplicate of `[2,2,3]`.
+
 Sort `candidates` first so that within any recursive call, once a candidate exceeds the remaining budget `rem`, every candidate after it (being larger) does too — letting the loop `break` instead of checking every remaining candidate.
 
 Backtrack with a `start` index and the remaining sum `rem`: at each call, try every candidate from `start` onward, append it to `path`, and recurse. Passing `i` (not `i + 1`) as the next `start` allows the same candidate to be reused in later recursive calls, since a number can appear in a combination any number of times. When `rem` hits exactly `0`, the current `path` is a valid combination — append a *copy* of it to `ans`, since `path` keeps mutating after this point. Only a single copy is made per solution found, not per candidate tried.
