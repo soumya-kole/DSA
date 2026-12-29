@@ -73,6 +73,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 | # | Title | Difficulty |
 |---|-------|------------|
 | 1 | [Word Index](Problems/Other/0001-word-index/description.md) | Easy |
+| 2 | [Median Finder](Problems/Other/0002-median-finder/description.md) | Hard |
 
 ## Math
 
