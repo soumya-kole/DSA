@@ -24,14 +24,16 @@ Two rules are kept after every `add_number`:
 - Equal sizes (even count): the two middle values are the two tops, so return their mean.
 - Otherwise (odd count): `max_heap` has the extra value, and its top is the middle value.
 
-Trace for adding `5, 1, 9, 7` (smaller half on the left, larger half on the right):
+Trace for adding `5, 1, 9, 7`, showing the lists exactly as stored. `max_heap` holds negated values, so its top `max_heap[0]` is the most negative value, and `-max_heap[0]` is the largest of the smaller half:
 
-| add | push to | before rebalance | after rebalance | median |
-|-----|---------|------------------|-----------------|--------|
-| 5 | `max_heap` (empty) | `[5] \| []` | `[5] \| []` | 5 |
-| 1 | `max_heap` (1 <= 5) | `[1, 5] \| []` | `[1] \| [5]` | 3.0 |
-| 9 | `min_heap` (9 > 1) | `[1] \| [5, 9]` | `[1, 5] \| [9]` | 5 |
-| 7 | `min_heap` (7 > 5) | `[1, 5] \| [7, 9]` | `[1, 5] \| [7, 9]` | 6.0 |
+| add | push to | before rebalance: `max_heap`, `min_heap` | after rebalance: `max_heap`, `min_heap` | median |
+|-----|---------|------------------------------------------|-----------------------------------------|--------|
+| 5 | `max_heap` (empty) | `[-5]`, `[]` | `[-5]`, `[]` | `-(-5)` = 5 |
+| 1 | `max_heap` (1 <= 5) | `[-5, -1]`, `[]` | `[-1]`, `[5]` | `(-(-1) + 5) / 2` = 3.0 |
+| 9 | `min_heap` (9 > 1) | `[-1]`, `[5, 9]` | `[-5, -1]`, `[9]` | `-(-5)` = 5 |
+| 7 | `min_heap` (7 > 5) | `[-5, -1]`, `[7, 9]` | `[-5, -1]`, `[7, 9]` | `(-(-5) + 7) / 2` = 6.0 |
+
+When a value moves between the heaps it flips sign: adding `1` makes `max_heap` too big, so its top `-5` is popped and pushed onto `min_heap` as `5`.
 
 **Time complexity:** $O(\log n)$ for `add_number` - it does at most a few heap pushes and pops, each taking $O(\log n)$. $O(1)$ for `find_median`, which only looks at the two tops.
 
