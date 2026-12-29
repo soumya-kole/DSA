@@ -74,6 +74,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 |---|-------|------------|
 | 1 | [Word Index](Problems/Other/0001-word-index/description.md) | Easy |
 | 2 | [Median Finder](Problems/Other/0002-median-finder/description.md) | Hard |
+| 3 | [Answer a Query](Problems/Other/0003-answer-a-query/description.md) | Medium |
 
 ## Math
 
