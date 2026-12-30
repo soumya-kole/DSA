@@ -42,6 +42,7 @@ uv run Problems/LeetCode/0252-meeting-rooms/solution.py
 | 47 | [Permutations II](Problems/LeetCode/0047-permutations-ii/description.md) | Medium |
 | 84 | [Largest Rectangle in Histogram](Problems/LeetCode/0084-largest-rectangle-in-histogram/description.md) | Hard |
 | 92 | [Reverse Linked List II](Problems/LeetCode/0092-reverse-linked-list-ii/description.md) | Medium |
+| 143 | [Reorder List](Problems/LeetCode/0143-reorder-list/description.md) | Medium |
 | 162 | [Find Peak Element](Problems/LeetCode/0162-find-peak-element/description.md) | Medium |
 | 163 | [Missing Ranges](Problems/LeetCode/0163-missing-ranges/description.md) | Easy |
 | 215 | [Kth Largest Element in an Array](Problems/LeetCode/0215-kth-largest-element-in-an-array/description.md) | Medium |
